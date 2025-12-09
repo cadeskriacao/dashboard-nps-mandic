@@ -4,6 +4,7 @@ import { DASHBOARD_DATA } from './data';
 import { Sidebar } from './components/Sidebar';
 import { StatsCard } from './components/StatsCard';
 import { Menu, Lightbulb } from 'lucide-react';
+import { LoginScreen } from './components/LoginScreen';
 
 // Lazy loading heavy components
 const ChartSection = React.lazy(() => import('./components/ChartSection').then(module => ({ default: module.ChartSection })));
@@ -13,8 +14,13 @@ const ActionPlanSection = React.lazy(() => import('./components/ActionPlanSectio
 const App: React.FC = () => {
     const [currentView, setCurrentView] = useState<ViewType>(ViewType.GLOBAL);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
 
     const currentData = DASHBOARD_DATA[currentView];
+
+    if (!isAuthenticated) {
+        return <LoginScreen onLogin={() => setIsAuthenticated(true)} />;
+    }
 
     return (
         <div className="min-h-screen bg-slate-50 flex font-sans text-slate-900">
