@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+    --color-mandic-blue: #1e3a8a;
+    --color-mandic-gold: #fbbf24;
+    --color-mandic-green: #22c55e;
+    --color-mandic-yellow: #fbbf24;
+    --color-mandic-red: #ef4444;
+}
