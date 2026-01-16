@@ -1,6 +1,6 @@
 import React from 'react';
 import { ViewType } from '../types';
-import { LayoutDashboard, GraduationCap, Stethoscope, Activity, PieChart } from 'lucide-react';
+import { LayoutDashboard, GraduationCap, Stethoscope, Activity, PieChart, X } from 'lucide-react';
 
 interface SidebarProps {
   currentView: ViewType;
@@ -33,8 +33,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, isO
                 <h1 className="text-2xl font-bold tracking-tight">NPS</h1>
                 <p className="text-blue-200 text-sm">São Leopoldo Mandic</p>
             </div>
-            <button onClick={() => setIsOpen(false)} className="lg:hidden">
-                X
+            <button
+              onClick={() => setIsOpen(false)}
+              className="lg:hidden p-2 text-blue-200 hover:text-white hover:bg-blue-800 rounded-lg transition-colors"
+              aria-label="Fechar menu"
+            >
+                <X size={24} />
             </button>
         </div>
         
