@@ -24,7 +24,9 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   return null;
 };
 
-export const ChartSection: React.FC<ChartSectionProps> = ({ data }) => {
+const ChartSectionBase: React.FC<ChartSectionProps> = ({ data }) => {
+  // Performance optimization: This component is expensive to render due to charts.
+  // Using React.memo prevents re-renders when parent state (like sidebar toggle) changes but data doesn't.
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
       {/* NPS Evolution Chart */}
@@ -134,3 +136,5 @@ export const ChartSection: React.FC<ChartSectionProps> = ({ data }) => {
     </div>
   );
 };
+
+export const ChartSection = React.memo(ChartSectionBase);

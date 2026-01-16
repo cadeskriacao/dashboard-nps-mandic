@@ -6,7 +6,7 @@ interface FeedbackSectionProps {
   data: DashboardSectionData;
 }
 
-export const FeedbackSection: React.FC<FeedbackSectionProps> = ({ data }) => {
+const FeedbackSectionBase: React.FC<FeedbackSectionProps> = ({ data }) => {
   if (data.positives.length === 0 && data.negatives.length === 0) return null;
 
   return (
@@ -51,3 +51,5 @@ export const FeedbackSection: React.FC<FeedbackSectionProps> = ({ data }) => {
     </div>
   );
 };
+
+export const FeedbackSection = React.memo(FeedbackSectionBase);

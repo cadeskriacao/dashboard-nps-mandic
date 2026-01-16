@@ -28,7 +28,7 @@ const PriorityBadge: React.FC<{ priority: Priority }> = ({ priority }) => {
   );
 };
 
-export const ActionPlanSection: React.FC<ActionPlanSectionProps> = ({ data }) => {
+const ActionPlanSectionBase: React.FC<ActionPlanSectionProps> = ({ data }) => {
   if (!data.actionPlans || data.actionPlans.length === 0) return null;
 
   return (
@@ -75,3 +75,5 @@ export const ActionPlanSection: React.FC<ActionPlanSectionProps> = ({ data }) =>
     </div>
   );
 };
+
+export const ActionPlanSection = React.memo(ActionPlanSectionBase);
