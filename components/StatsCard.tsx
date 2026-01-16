@@ -6,7 +6,7 @@ interface StatsCardProps {
   kpi: KPI;
 }
 
-export const StatsCard: React.FC<StatsCardProps> = ({ kpi }) => {
+const StatsCardBase: React.FC<StatsCardProps> = ({ kpi }) => {
   const getTrendIcon = () => {
     if (!kpi.trend) return null;
     if (kpi.trend === 'up') return <TrendingUp size={16} className="text-green-600" />;
@@ -48,3 +48,5 @@ export const StatsCard: React.FC<StatsCardProps> = ({ kpi }) => {
     </div>
   );
 };
+
+export const StatsCard = React.memo(StatsCardBase);
